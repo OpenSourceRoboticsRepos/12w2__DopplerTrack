@@ -81,7 +81,8 @@ The whole run takes about 30 s on CPU.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2025/repos/12w2__DopplerTrack
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/12w2__DopplerTrack.git
+cd 12w2__DopplerTrack
 docker build --progress=plain -t osrr/12w2__dopplertrack:demo .
 docker run --rm --name osrr_dopplertrack osrr/12w2__dopplertrack:demo
 # with the authors' data (after requesting it):
