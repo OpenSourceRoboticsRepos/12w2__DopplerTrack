@@ -4,23 +4,23 @@ year: 2025
 repo: 12w2__DopplerTrack
 url: https://github.com/12w2/DopplerTrack
 commit: 780d0e4
-paper: Simpler Is Better: Revisiting Doppler Velocity for Enhanced Moving Object Tracking with FMCW LiDAR
+paper: "Simpler Is Better: Revisiting Doppler Velocity for Enhanced Moving Object Tracking with FMCW LiDAR"
 languages: C++, Python
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/gen_synthetic.py, docker/demo_synthetic.launch, docker/eval_synthetic.py
 base_image: ros:noetic-perception-focal
-gpu_required: no
+gpu_required: "no"
 data: synthetic (ray-cast FMCW LiDAR sequence, 60 frames, generated in the container; authors' datasets are gated behind a Google Form)
 demo: synthetic ego-vehicle FMCW sequence (4 moving objects, per-point Doppler) -> publisher_node -> detector_node -> tracker_node (roslaunch, Aq-car parameters) -> repo eval.py point-IoU MOTA vs. synthetic GT
 run_command: docker build --progress=plain -t osrr/12w2__dopplertrack:demo . && docker run --rm --name osrr_dopplertrack osrr/12w2__dopplertrack:demo
 result: partial
-result_detail: Full pipeline built and ran on a synthetic sequence: 60/60 frames tracked at ~9 ms/frame; eval.py MOTA 51.4%, recall 90%, 4/4 objects mostly tracked, 1 ID switch; the paper's datasets are only available on request
+result_detail: "Full pipeline built and ran on a synthetic sequence: 60/60 frames tracked at ~9 ms/frame; eval.py MOTA 51.4%, recall 90%, 4/4 objects mostly tracked, 1 ID switch; the paper's datasets are only available on request"
 fixes: focal pip 20.0 cannot see open3d wheels (upgrade pip); open3d installed --no-deps plus its import deps to avoid replacing the distutils PyYAML; pinned numpy/pandas/scipy for py3.8; added nlohmann-json3-dev (undeclared); eval wrapper registers a dataset and caps os.cpu_count for the per-box process pool
 image_size: 5.76 GB
 build_minutes: 4
 work_minutes: 45
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
